@@ -1,0 +1,17 @@
+#center{
+    background-color: rgb(51, 47, 47);
+    width: 70vw;
+    height: 500px;
+    padding: 50px;
+    min-height: fit-content;
+    margin: auto;
+    position: relative;
+    top: 25vh;
+    border-radius: 20px;
+    margin-bottom: 300px;
+    
+}#Home{
+    height: auto;
+    
+    
+}
