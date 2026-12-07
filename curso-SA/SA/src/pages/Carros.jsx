@@ -4,8 +4,8 @@ import './Carros.css'
 import Link from '../components/navigatorLink'
 function Carros(){
     return(
-        <div id='Carros'> 
-            <section id='CarrosShowcase'>
+        <div className='Page'> 
+            <section className='center-page'>
                 <Link path={'/'} nome='Pagina Principal'></Link>
             </section>
         </div>
