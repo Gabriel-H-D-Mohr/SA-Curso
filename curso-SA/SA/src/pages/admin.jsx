@@ -53,8 +53,8 @@ function Admin(){
   }
 
     return(
-        <div className="Page">
-            <section className="center-page">
+        <div>
+            <section>
                  <Link path={'/'} nome='Pagina Principal'></Link>
                     <form onSubmit={criarCarro}>
                         
@@ -65,7 +65,7 @@ function Admin(){
                 onChange={(e) => setUrl(e.target.value)}
                 required
               />
-              
+              <br />
               <input
                 type="text"
                 placeholder="descrição"
@@ -73,9 +73,9 @@ function Admin(){
                 onChange={(e) => setDescricao(e.target.value)}
                 required
               />
-
+                <br />
               <button type="submit">Salvar Carro</button>
-              
+              <br />
              
 
               <hr /> 

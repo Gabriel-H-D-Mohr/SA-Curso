@@ -7,6 +7,7 @@ function Carros(){
         <div className='Page'> 
             <section className='center-page'>
                 <Link path={'/'} nome='Pagina Principal'></Link>
+                {/* aqui pode ser o carrinho */}
             </section>
         </div>
     )

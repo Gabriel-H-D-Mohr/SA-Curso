@@ -5,9 +5,13 @@ import Carros from '../components/carros';
 function Home(){
     return(
         <div className="Page">
+            <nav className='nav'>
+                
+                <Link path={'/Carros'} nome={'Ver carrinho'} />
+                <Link path={'/Admin'} nome={'Sou Admin'} />
+            </nav>
             <section className="center-page">
-                <Link path={'/Carros'} nome={'Carros'} />
-                <Link path={'/Admin'} nome={'Admin'} />
+                
                 <Carros />
             </section>
          </div>

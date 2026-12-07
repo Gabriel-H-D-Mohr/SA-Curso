@@ -1,8 +1,11 @@
 import { listarCarros } from "../database/db";
+import { useNavigate } from "react-router-dom";
+import navigatorLink from "./navigatorLink";
 import { useState, useEffect } from "react";
 import '../App.css';
 
 function Carros() {
+    const navigate = useNavigate()
     const [carros, setCarros] = useState([]);
     const [carregando, setCarregando] = useState(true);
 
@@ -21,12 +24,14 @@ function Carros() {
     return (
         <div id="carro">
             {carros.map((carro) => (
+            
                 <div  className="carro" key={carro.id}>
                      <img src={carro.url} alt={carro.descricao} />
                     <p>Descrição: {carro.descricao}</p>
-                    
+                  
                    
                 </div>
+                
             ))}
         </div>
     );
