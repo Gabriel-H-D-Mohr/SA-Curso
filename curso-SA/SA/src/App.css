@@ -1,0 +1,11 @@
+.textoDestaque{
+  color: rgb(143, 14, 14);
+  font-family: sans-serif;
+}a{
+  text-decoration: none;
+  font-family: 'Times New Roman', Times, serif;
+}
+.App{
+  background-color: rgb(32, 32, 32);
+  
+}
