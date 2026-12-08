@@ -1,21 +1,30 @@
-#carro{
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  
-  justify-content: space-evenly;
-  height: fit-content;
-  width: 90%;
-  gap: 5px;
-  
+#carro {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 18.3px;
+    justify-content: flex-start;
+    align-items: flex-start;
 }
-.carro{
-    max-width: 22%;
-    height: 150px;
-    margin-left: 10px;
+
+.carro {
+    width: 150px;
+    max-width: 100%;
+    min-height: 150px;
     display: flex;
     flex-direction: column;
-}.carro img{
-    width: 150px;
+    flex-shrink: 0;
+}
+
+.carro img {
+    width: 100%;
+    max-width: 150px;
     height: auto;
+    object-fit: contain;
+}
+
+.carro p {
+    overflow-wrap: break-word;
+    margin-top: 8px;
 }

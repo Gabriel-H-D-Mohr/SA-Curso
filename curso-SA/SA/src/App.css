@@ -5,19 +5,21 @@
 body {
   padding: 0;
   margin: 0;
-  height: 100%;
+  min-height: 100vh;
 }
 
 html {
   background-color: rgb(51, 47, 47);
 }
 
-.textoDestaque{
+.textoDestaque {
   color: rgb(231, 33, 33);
   text-decoration: none;
   font-family: 'Times New Roman', Times, serif;
   transition-duration: 0.5s;
-}.textoDestaque:hover{
+}
+
+.textoDestaque:hover {
   font-size: 20px;
   transition-duration: 0.5s;
 }
@@ -44,13 +46,15 @@ html {
 .center-page {
   width: 100%;
   min-height: 500px;
-  margin: 0 auto;
+  height: auto;
+  margin: auto;
   padding: 24px;
   background-color: rgb(83, 80, 80);
   border-radius: 8px;
   display: flex;
- 
+  flex-wrap: wrap;
   gap: 20px;
+  align-items: flex-start;
 }
 
 .nav {
@@ -59,9 +63,9 @@ html {
   display: flex;
   justify-content: flex-start;
   align-items: center;
+  flex-wrap: wrap;
   gap: 20px;
   width: 100%;
   margin-bottom: 20px;
   border-radius: 6px;
-  
 }

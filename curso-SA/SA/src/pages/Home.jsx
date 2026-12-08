@@ -9,6 +9,7 @@ function Home(){
                 
                 <Link path={'/Carros'} nome={'Ver carrinho'} />
                 <Link path={'/Admin'} nome={'Sou Admin'} />
+                <Link path={'/Login'} nome={'Fazer login'}/>
             </nav>
             <section className="center-page">
                 

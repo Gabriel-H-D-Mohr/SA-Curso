@@ -1,101 +1,193 @@
-import "../App.css"
-import "../database/db"
-import { useState } from "react";
-import Link from '../components/navigatorLink';
-import { salvarCarro } from "../database/db"; 
-import { excluirCarro } from "../database/db";
 
-function Admin(){
+import "../App.css";
+import { useState } from "react";
+import Link from "../components/navigatorLink";
+import {
+    salvarCarro,
+    excluirCarro,
+    atualizarCarro
+} from "../database/db";
+
+function Admin() {
     const [url, setUrl] = useState("");
     const [descricao, setDescricao] = useState("");
-    const [id, setId] = useState("");
+
+    const [idExcluir, setIdExcluir] = useState("");
+    const [idAtualizar, setIdAtualizar] = useState("");
+    const [urlAtualizar, setUrlAtualizar] = useState("");
+    const [descricaoAtualizar, setDescricaoAtualizar] = useState("");
+
     const [mensagem, setMensagem] = useState("");
 
-  const criarCarro = async (e) => {
-    e.preventDefault()
-    setMensagem("")
+    // CADASTRAR
+    const criarCarro = async (e) => {
+        e.preventDefault();
+        setMensagem("");
 
-    if (!url.trim() || !descricao.trim()) {
-      alert("Preencha todos os campos.");
-      return;
-    }
+        if (!url.trim() || !descricao.trim()) {
+            alert("Preencha todos os campos.");
+            return;
+        }
 
-    try {
-      await salvarCarro(url, descricao);
-      setUrl("");
-      setDescricao("");
-      setMensagem("Carro salvo com sucesso!");
-      
-    } catch (erro) {
-      console.error(erro);
-      alert("Não foi possível salvar o carro.");
-      setMensagem("Erro ao salvar.");
-    }
-  };
+        try {
+            await salvarCarro(url, descricao);
 
-  
-  const handleExcluir = async () => {
+            setUrl("");
+            setDescricao("");
+            setMensagem("Carro salvo com sucesso!");
+
+        } catch (erro) {
+            console.error(erro);
+            setMensagem("Erro ao salvar.");
+        }
+    };
+
+    // EXCLUIR
+    const handleExcluir = async () => {
     setMensagem("");
-    if (!id) {
-      alert("Preencha o ID para excluir.")
-      return
+
+    if (!idExcluir) {
+        alert("Preencha o ID para excluir.");
+        return;
     }
 
     try {
-      await excluirCarro(Number(id))
-      setId("")
-      alert("Carro excluído com sucesso!")
-    } catch (erro) {
-      console.error(erro)
-      alert("Erro ao excluir. Verifique se o ID existe.")
-     
-    }
-  }
+        await excluirCarro(Number(idExcluir));
 
-    return(
+        setIdExcluir("");
+        setMensagem("Carro excluído com sucesso!");
+
+    } catch (erro) {
+        console.error(erro);
+        setMensagem("Erro ao excluir. Verifique se o ID existe.");
+    }
+};
+
+    // ATUALIZAR
+    const handleAtualizar = async () => {
+    setMensagem("");
+
+    if (!idAtualizar) {
+        alert("Informe o ID do carro.");
+        return;
+    }
+
+    if (!urlAtualizar.trim() && !descricaoAtualizar.trim()) {
+        alert("Informe pelo menos um campo para atualizar.");
+        return;
+    }
+
+    try {
+        const alteracoes = {};
+
+        if (urlAtualizar.trim()) {
+            alteracoes.url = urlAtualizar;
+        }
+
+        if (descricaoAtualizar.trim()) {
+            alteracoes.descricao = descricaoAtualizar;
+        }
+
+        await atualizarCarro(Number(idAtualizar), alteracoes);
+
+        setIdAtualizar("");
+        setUrlAtualizar("");
+        setDescricaoAtualizar("");
+
+        setMensagem("Carro atualizado com sucesso!");
+
+    } catch (erro) {
+        console.error(erro);
+        setMensagem("Erro ao atualizar. Verifique o ID.");
+    }
+};
+
+    return (
         <div>
             <section>
-                 <Link path={'/'} nome='Pagina Principal'></Link>
-                    <form onSubmit={criarCarro}>
-                        
-                             <input
-                type="text"
-                placeholder="url"
-                value={url}
-                onChange={(e) => setUrl(e.target.value)}
-                required
-              />
-              <br />
-              <input
-                type="text"
-                placeholder="descrição"
-                value={descricao}
-                onChange={(e) => setDescricao(e.target.value)}
-                required
-              />
-                <br />
-              <button type="submit">Salvar Carro</button>
-              <br />
-             
 
-              <hr /> 
+                <Link path={"/"} nome="Pagina Principal" />
 
-              <input
-                type="text"
-                placeholder="ID para Excluir"
-                value={id}
-                onChange={(e) => setId(e.target.value)}
-              />
+                <form onSubmit={criarCarro}>
 
-              
-              <button type="button" onClick={handleExcluir}>
-                Excluir por ID
-              </button>
+                    <h3>Cadastrar carro</h3>
 
-                    </form>
+                    <input
+                        type="text"
+                        placeholder="URL"
+                        value={url}
+                        onChange={(e) => setUrl(e.target.value)}
+                        required
+                    />
+
+                    <br />
+
+                    <input
+                        type="text"
+                        placeholder="Descrição"
+                        value={descricao}
+                        onChange={(e) => setDescricao(e.target.value)}
+                        required
+                    />
+
+                    <br />
+
+                    <button type="submit">
+                        Salvar Carro
+                    </button>
+
+                    <hr />
+
+                    <h3>Excluir carro</h3>
+
+                    <input
+                          type="number"
+                          placeholder="ID para excluir"
+                          value={idExcluir}
+                          onChange={(e) => setIdExcluir(e.target.value)}
+                          min="0"
+                      />
+
+                    <button type="button" onClick={handleExcluir}>
+                        Excluir por ID
+                    </button>
+
+                    <hr />
+
+                    <h3>Atualizar carro</h3>
+
+                    <input
+                        type="number"
+                        placeholder="ID do carro"
+                        value={idAtualizar}
+                        onChange={(e) => setIdAtualizar(e.target.value)}
+                        min="0"
+                    />
+
+                    <input
+                        type="text"
+                        placeholder="Nova URL (opcional)"
+                        value={urlAtualizar}
+                        onChange={(e) => setUrlAtualizar(e.target.value)}
+                    />
+
+                    <input
+                        type="text"
+                        placeholder="Nova descrição (opcional)"
+                        value={descricaoAtualizar}
+                        onChange={(e) => setDescricaoAtualizar(e.target.value)}
+                    />
+
+                    <button type="button" onClick={handleAtualizar}>
+                        Atualizar carro
+                    </button>
+
+                    <p>{mensagem}</p>
+
+                </form>
             </section>
-
         </div>
-    )
+    );
 }
+
 export default Admin;
