@@ -1,7 +1,7 @@
 import { openDB } from "idb";
 
 const conectarDB = async () => {
-  return await openDB("meu-app-db", 2, {
+  return await openDB("meu-app-db", 3, {
     upgrade(db) {
 
       // Tabela de carros
@@ -17,6 +17,17 @@ const conectarDB = async () => {
         db.createObjectStore("usuarios", {
           keyPath: "usuario",
         });
+
+
+       } 
+       // Tabela Do Carrinho
+      
+      
+      if (!db.objectStoreNames.contains("carrinho")) {
+          db.createObjectStore("carrinho", {
+          keyPath: "id",
+          autoIncrement:true,
+        });
       }
 
     },
@@ -25,6 +36,7 @@ const conectarDB = async () => {
 
 export const db = conectarDB();
 
+//
 const gerarHash = async (senha, salt) => {
   const encoder = new TextEncoder();
 
@@ -125,4 +137,17 @@ export const atualizarCarro = async (id, alteracoes) => {
 export const excluirCarro = async (id) => {
   const database = await db;
   return await database.delete("carros", Number(id));
+};
+
+// Funções Referentes ao carrinho
+export const salvarCarrinho = async (id) => {
+  const database = await db;
+  return await database.add("carrinho", 
+  { id}
+  );
+};
+
+export const excluirCarrinho = async (id) => {
+  const database = await db;
+  return await database.delete("carrinho", {id});
 };

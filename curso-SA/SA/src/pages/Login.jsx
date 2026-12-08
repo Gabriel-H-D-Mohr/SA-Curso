@@ -1,34 +1,15 @@
-import "./Login.css"
+import "./styles/Login.css"
 import { useState } from "react";
 import {
   validarLogin,
-  cadastrarUsuario
 } from "../database/db.js";
+import BotaoNavegacao from "../components/navigatorButton.jsx";
 
 function Login() {
   const [usuario, setUsuario] = useState("");
   const [senha, setSenha] = useState("");
   const [mensagem, setMensagem] = useState("");
   const [logado, setLogado] = useState(false);
-
-  // Função para cadastrar
-  const cadastrar = async () => {
-    try {
-      if (!usuario || !senha) {
-        setMensagem("Preencha todos os campos.");
-        return;
-      }
-
-      await cadastrarUsuario(usuario, senha);
-
-      setMensagem("Usuário cadastrado com sucesso!");
-      setUsuario("");
-      setSenha("");
-
-    } catch (erro) {
-      setMensagem("Não foi possível cadastrar. Esse usuário pode já existir.");
-    }
-  };
 
   // Função para fazer login
   const entrar = async () => {
@@ -91,10 +72,9 @@ function Login() {
         Entrar
       </button>
 
-      <button onClick={cadastrar}>
-        Cadastrar usuário
-      </button>
-
+      <BotaoNavegacao path="/Cadastro" className="botaoCadastro">
+        Não tenho cadastro
+      </BotaoNavegacao>
       <p>{mensagem}</p>
     </div>
   );

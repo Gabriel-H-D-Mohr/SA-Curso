@@ -1,5 +1,5 @@
 
-.login {
+.cadastro {
   width: 300px;
   margin: 100px auto;
   padding: 30px;
@@ -8,14 +8,14 @@
   text-align: center;
 }
 
-.login input {
+.cadastro input {
   width: 90%;
   padding: 10px;
   margin: 8px 0;
 }
 
-.login button {
-  padding: 10px 15px;
+.cadastro button {
+  padding: 10px 10px;
   margin: 5px;
   cursor: pointer;
 }

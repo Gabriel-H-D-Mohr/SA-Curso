@@ -2,6 +2,7 @@ import { listarCarros } from "../database/db";
 import { useNavigate } from "react-router-dom";
 import navigatorLink from "./navigatorLink";
 import { useState, useEffect } from "react";
+import { salvarCarrinho } from "../database/db"
 import '../App.css';
 
 function Carros() {
@@ -28,7 +29,7 @@ function Carros() {
                 <div  className="carro" key={carro.id}>
                      <img src={carro.url} alt={carro.descricao} />
                     <p>Descrição: {carro.descricao}</p>
-                  
+                    <button onClick={()=>{ salvarCarrinho(carro.id)}}>BUTÂO</button>
                    
                 </div>
                 
