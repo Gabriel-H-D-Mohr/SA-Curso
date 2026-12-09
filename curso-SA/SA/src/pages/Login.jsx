@@ -1,15 +1,29 @@
-import "./styles/Login.css"
+
+import "./styles/Login.css";
 import { useState } from "react";
-import {
-  validarLogin,
-} from "../database/db.js";
+import { useNavigate } from "react-router-dom";
+
+import { validarLogin } from "../database/db.js";
 import BotaoNavegacao from "../components/navigatorButton.jsx";
 
-function Login() {
+function Login({ setLogado }) {
+
   const [usuario, setUsuario] = useState("");
   const [senha, setSenha] = useState("");
   const [mensagem, setMensagem] = useState("");
-  const [logado, setLogado] = useState(false);
+
+  const navigate = useNavigate();
+
+  //Função para sair da conta
+  const sairDaConta = () => {
+    localStorage.removeItem("usuarioLogado");
+
+    setLogado(false);
+
+    setUsuario("");
+    setSenha("");
+    setMensagem("Você saiu da sua conta!");
+  };
 
   // Função para fazer login
   const entrar = async () => {
@@ -22,8 +36,12 @@ function Login() {
       const resultado = await validarLogin(usuario, senha);
 
       if (resultado) {
+        // Salva o usuário que está logado
+        localStorage.setItem("usuarioLogado", usuario);
         setLogado(true);
         setMensagem("");
+        navigate("/");
+
       } else {
         setMensagem("Usuário ou senha incorretos.");
       }
@@ -33,25 +51,9 @@ function Login() {
     }
   };
 
-  // Tela após o login
-  if (logado) {
-    return (
-      <div>
-        <h1>Bem-vindo, {usuario}!</h1>
-        <button onClick={() => {
-          setLogado(false);
-          setUsuario("");
-          setSenha("");
-        }}>
-          Sair
-        </button>
-      </div>
-    );
-  }
-
-  // Tela de login
   return (
     <div className="login">
+
       <h1>Login</h1>
 
       <input
@@ -76,16 +78,15 @@ function Login() {
         Não tenho cadastro
       </BotaoNavegacao>
 
-      <button onClick={() => {
-          setLogado(false);
-          setUsuario("");
-          setSenha("");
-        }}>
-          Sair da conta
-        </button>
+      <button onClick={sairDaConta}>
+        Sair da conta
+      </button>
+
       <p>{mensagem}</p>
+
     </div>
   );
 }
 
 export default Login;
+//tentando commit

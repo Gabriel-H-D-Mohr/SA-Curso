@@ -70,7 +70,8 @@ function Carrinho() {
 
                                             <button
                                                 onClick={() => removerCarro(carro.id)}
-                   dd *                         >
+                                                className="btn btn-danger"
+                                            >
                                                 Remover do carrinho
                                             </button>
 

@@ -51,8 +51,8 @@ function Cadastro() {
         Cadastrar usuário
       </button>
 
-      <BotaoNavegacao path={"/Login"} nome={"voltarLogin"}>
-      Voltar pro Login
+      <BotaoNavegacao path={"/Login"} nome={"irLogin"}>
+      Fazer login
       </BotaoNavegacao>
 
       <p>{mensagem}</p>
