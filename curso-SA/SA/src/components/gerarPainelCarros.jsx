@@ -29,7 +29,7 @@ function Carros() {
                 <div  className="carro" key={carro.id}>
                      <img src={carro.url} alt={carro.descricao} />
                     <p>Descrição: {carro.descricao}</p>
-                    <button onClick={()=>{ salvarCarrinho(carro.id)}}>BUTÂO</button>
+                    <button onClick={()=>{ salvarCarrinho(carro.id)}}>Mandar pro carrinho</button>
                    
                 </div>
                 

@@ -1,7 +1,7 @@
 import './styles/Home.css'
 import '../App.css'
 import Link from '../components/navigatorLink';
-import Carros from '../components/carros';
+import Carros from '../components/gerarPainelCarros';
 function Home(){
     return(
         <div className="Page">

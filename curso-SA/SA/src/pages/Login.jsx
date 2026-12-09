@@ -75,6 +75,14 @@ function Login() {
       <BotaoNavegacao path="/Cadastro" className="botaoCadastro">
         Não tenho cadastro
       </BotaoNavegacao>
+
+      <button onClick={() => {
+          setLogado(false);
+          setUsuario("");
+          setSenha("");
+        }}>
+          Sair da conta
+        </button>
       <p>{mensagem}</p>
     </div>
   );
