@@ -1,6 +1,6 @@
-
 import { useEffect, useState } from "react";
 import { db } from "../database/db";
+import { salvarCarro } from "../database/db";
 
 function useDataBase(tabela) {
     const [data, setData] = useState([]);
@@ -14,6 +14,7 @@ function useDataBase(tabela) {
 
             try {
                 const database = await db;
+
                 const resultado = await database.getAll(tabela);
 
                 setData(resultado);

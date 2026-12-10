@@ -82,13 +82,13 @@ export const cadastrarUsuario = async (usuario, senha) => {
     });
 };
 
-// export const verificarUsuarioSalvo = async (usuarioSalvo) => {
-//     const database = await db;
-//     const usuarioLogado = await database.get(
-//         "usuarioLogado",
-//         usuarioSalvo
-//     );
-// };
+export const verificarUsuarioSalvo = async (usuarioSalvo) => {
+    const database = await db;
+    const usuarioLogado = await database.get(
+        "usuarioLogado",
+        usuarioSalvo
+    );
+};
 
 export const validarLogin = async (usuario, senha) => {
     const database = await db;

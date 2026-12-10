@@ -10,6 +10,7 @@ import Cadastro from "./pages/Cadastro";
 function App() {
 
     // Verifica se já existe um usuário logado
+    const [logado, setLogado] = useState(false);
 
     return (
       <div className="App">
@@ -23,12 +24,7 @@ function App() {
 
             <Route
               path="/login"
-              element={<Login/>}
-            />
-
-            <Route
-              path="/Cadastro"
-              element={<Cadastro />}
+              element={<Login setLogado={setLogado} />}
             />
             
             <Route

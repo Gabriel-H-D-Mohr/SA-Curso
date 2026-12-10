@@ -7,7 +7,6 @@ import BotaoNavegacao from "../components/navigatorButton.jsx";
 import Link from "../components/navigatorLink";
 
 function Login({ setLogado }) {
-
   const [usuario, setUsuario] = useState("");
   const [senha, setSenha] = useState("");
   const [mensagem, setMensagem] = useState("");
@@ -47,8 +46,9 @@ function Login({ setLogado }) {
       }
 
     } catch (erro) {
-      setMensagem("Erro ao acessar o banco de dados.");
-    }
+  console.error("Erro ao fazer login:", erro);
+  setMensagem("Erro ao acessar o banco de dados: " + erro.message);
+}
   };
 
   return (
@@ -96,4 +96,3 @@ function Login({ setLogado }) {
 }
 
 export default Login;
-//tentando commit
