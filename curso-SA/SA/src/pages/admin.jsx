@@ -107,7 +107,6 @@ function Admin() {
                 <nav className='nav'>
                     <Link path={"/"} nome="Pagina Principal" />
                     <Link path={'/Carrinho'} nome={'Ver carrinho'} />
-                    <Link path={'/Admin'} nome={'Sou Admin'} />
                     <Link path={'/Login'} nome={'Fazer login'}/>
                     <Link path={'/Cadastro'} nome={'Cadastrar usuário'}/>
                 </nav>
