@@ -1,5 +1,5 @@
-
 .cadastro {
+  background-color: rgb(83, 80, 80);
   width: 300px;
   margin: 100px auto;
   padding: 30px;
@@ -18,4 +18,17 @@
   padding: 10px 10px;
   margin: 5px;
   cursor: pointer;
+}
+
+.nav {
+  background-color: rgb(190, 186, 186);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 20px;
+  border-radius: 6px;
 }

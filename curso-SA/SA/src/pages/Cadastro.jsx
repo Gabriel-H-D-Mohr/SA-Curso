@@ -4,6 +4,7 @@ import {
   cadastrarUsuario
 } from "../database/db.js";
 import BotaoNavegacao from "../components/navigatorButton.jsx";
+import Link from "../components/navigatorLink.jsx"
 function Cadastro() {
   const [usuario, setUsuario] = useState("");
   const [senha, setSenha] = useState("");
@@ -30,32 +31,39 @@ function Cadastro() {
 
   // Tela de cadastro
   return (
-    <div className="cadastro">
-      <h1>Cadastro</h1>
+    <div className="Page">
+      <nav className='nav'>
+        <Link path={"/"} nome="Pagina Principal" />
+        <Link path={'/Carrinho'} nome={'Ver carrinho'} />
+        <Link path={'/Admin'} nome={'Sou Admin'} />
+        <Link path={'/Login'} nome={'Fazer login'}/>
+      </nav>
+      <section className="cadastro">
+        <h1>Cadastro</h1>
 
-      <input
-        type="text"
-        placeholder="Digite seu usuário"
-        value={usuario}
-        onChange={(e) => setUsuario(e.target.value)}
-      />
+        <input
+          type="text"
+          placeholder="Digite seu usuário"
+          value={usuario}
+          onChange={(e) => setUsuario(e.target.value)}
+        />
 
-      <input
-        type="password"
-        placeholder="Digite sua senha"
-        value={senha}
-        onChange={(e) => setSenha(e.target.value)}
-      />
+        <input
+          type="password"
+          placeholder="Digite sua senha"
+          value={senha}
+          onChange={(e) => setSenha(e.target.value)}
+        />
 
-      <button onClick={cadastrar}>
-        Cadastrar usuário
-      </button>
+        <button onClick={cadastrar}>
+          Cadastrar usuário
+        </button>
 
-      <BotaoNavegacao path={"/Login"} nome={"irLogin"}>
-      Fazer login
-      </BotaoNavegacao>
-
-      <p>{mensagem}</p>
+        <BotaoNavegacao path={"/Login"} nome={"irLogin"}>
+        Fazer login
+        </BotaoNavegacao>
+       <p>{mensagem}</p>
+      </section>
     </div>
   );
 }

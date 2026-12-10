@@ -6,7 +6,6 @@ function Home(){
     return(
         <div className="Page">
             <nav className='nav'>
-                
                 <Link path={'/Carrinho'} nome={'Ver carrinho'} />
                 <Link path={'/Admin'} nome={'Sou Admin'} />
                 <Link path={'/Login'} nome={'Fazer login'}/>

@@ -219,3 +219,11 @@ export const LimparTabelaCarrinho = async () => {
 
     return await database.clear("carrinho");
 };
+
+//Limpa completamente a tabela carros.
+
+export const LimparTabelaVitrine = async () => {
+    const database = await db;
+
+    return await database.clear("carros");
+};

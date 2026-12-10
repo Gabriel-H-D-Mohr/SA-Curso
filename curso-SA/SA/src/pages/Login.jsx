@@ -2,9 +2,9 @@
 import "./styles/Login.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
 import { validarLogin } from "../database/db.js";
 import BotaoNavegacao from "../components/navigatorButton.jsx";
+import Link from "../components/navigatorLink";
 
 function Login({ setLogado }) {
 
@@ -52,8 +52,15 @@ function Login({ setLogado }) {
   };
 
   return (
-    <div className="login">
+    <div className="Page">
+      <nav className='nav'>
+        <Link path={"/"} nome="Pagina Principal" />
+        <Link path={'/Carrinho'} nome={'Ver carrinho'} />
+        <Link path={'/Admin'} nome={'Sou Admin'} />
+        <Link path={'/Cadastro'} nome={'Cadastrar usuário'}/>
+      </nav>
 
+      <div className="login">
       <h1>Login</h1>
 
       <input
@@ -83,7 +90,7 @@ function Login({ setLogado }) {
       </button>
 
       <p>{mensagem}</p>
-
+      </div>
     </div>
   );
 }

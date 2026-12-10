@@ -39,10 +39,15 @@ function Carrinho() {
 
     return (
         <div className='Page'>
-            <section className='center-page'>
-
+            <nav className='nav'>
                 <Link path={'/'} nome='Pagina Principal'></Link>
-
+                <Link path={'/Carrinho'} nome={'Ver carrinho'} />
+                <Link path={'/Admin'} nome={'Sou Admin'} />
+                <Link path={'/Login'} nome={'Fazer login'}/>
+                <Link path={'/Cadastro'} nome={'Cadastrar usuário'}/>
+            </nav>
+            <section className='center-page'>
+                
                 <h1>Meu Carrinho</h1>
 
                 {loading && <p>Carregando carrinho...</p>}

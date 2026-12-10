@@ -1,11 +1,11 @@
-
 import "../App.css";
 import { useState } from "react";
 import Link from "../components/navigatorLink";
 import {
     salvarCarro,
     excluirCarro,
-    atualizarCarro
+    atualizarCarro,
+    LimparTabelaVitrine
 } from "../database/db";
 
 function Admin() {
@@ -103,90 +103,96 @@ function Admin() {
 };
 
     return (
-        <div>
-            <section>
+            <div className="Page">
+                <nav className='nav'>
+                    <Link path={"/"} nome="Pagina Principal" />
+                    <Link path={'/Carrinho'} nome={'Ver carrinho'} />
+                    <Link path={'/Admin'} nome={'Sou Admin'} />
+                    <Link path={'/Login'} nome={'Fazer login'}/>
+                    <Link path={'/Cadastro'} nome={'Cadastrar usuário'}/>
+                </nav>
 
-                <Link path={"/"} nome="Pagina Principal" />
+                <section className="center-page">
+ 
+                    <form onSubmit={criarCarro}>
 
-                <form onSubmit={criarCarro}>
+                        <h1>Cadastrar carro</h1>
 
-                    <h3>Cadastrar carro</h3>
+                        <input
+                            type="text"
+                            placeholder="URL"
+                            value={url}
+                            onChange={(e) => setUrl(e.target.value)}
+                            required
+                        />
 
-                    <input
-                        type="text"
-                        placeholder="URL"
-                        value={url}
-                        onChange={(e) => setUrl(e.target.value)}
-                        required
-                    />
+                        <input
+                            type="text"
+                            placeholder="Descrição"
+                            value={descricao}
+                            onChange={(e) => setDescricao(e.target.value)}
+                            required
+                        />
 
-                    <br />
+                        <button type="submit">
+                            Salvar Carro
+                        </button>
 
-                    <input
-                        type="text"
-                        placeholder="Descrição"
-                        value={descricao}
-                        onChange={(e) => setDescricao(e.target.value)}
-                        required
-                    />
+                        <hr />
 
-                    <br />
+                        <h1>Excluir carro</h1>
 
-                    <button type="submit">
-                        Salvar Carro
-                    </button>
+                        <input
+                            type="number"
+                            placeholder="ID para excluir"
+                            value={idExcluir}
+                            onChange={(e) => setIdExcluir(e.target.value)}
+                            min="0"
+                        />
 
-                    <hr />
+                        <button type="button" onClick={handleExcluir}>
+                            Excluir por ID
+                        </button>
+                        
+                        <button type="button" onClick={LimparTabelaVitrine}>
+                            Limpar toda a vitrine
+                        </button>
 
-                    <h3>Excluir carro</h3>
+                        <hr />
 
-                    <input
-                          type="number"
-                          placeholder="ID para excluir"
-                          value={idExcluir}
-                          onChange={(e) => setIdExcluir(e.target.value)}
-                          min="0"
-                      />
+                        <h1>Atualizar carro</h1>
 
-                    <button type="button" onClick={handleExcluir}>
-                        Excluir por ID
-                    </button>
+                        <input
+                            type="number"
+                            placeholder="ID do carro"
+                            value={idAtualizar}
+                            onChange={(e) => setIdAtualizar(e.target.value)}
+                            min="0"
+                        />
 
-                    <hr />
+                        <input
+                            type="text"
+                            placeholder="Nova URL (opcional)"
+                            value={urlAtualizar}
+                            onChange={(e) => setUrlAtualizar(e.target.value)}
+                        />
 
-                    <h3>Atualizar carro</h3>
+                        <input
+                            type="text"
+                            placeholder="Nova descrição (opcional)"
+                            value={descricaoAtualizar}
+                            onChange={(e) => setDescricaoAtualizar(e.target.value)}
+                        />
 
-                    <input
-                        type="number"
-                        placeholder="ID do carro"
-                        value={idAtualizar}
-                        onChange={(e) => setIdAtualizar(e.target.value)}
-                        min="0"
-                    />
+                        <button type="button" onClick={handleAtualizar}>
+                            Atualizar carro
+                        </button>
 
-                    <input
-                        type="text"
-                        placeholder="Nova URL (opcional)"
-                        value={urlAtualizar}
-                        onChange={(e) => setUrlAtualizar(e.target.value)}
-                    />
+                        <p>{mensagem}</p>
 
-                    <input
-                        type="text"
-                        placeholder="Nova descrição (opcional)"
-                        value={descricaoAtualizar}
-                        onChange={(e) => setDescricaoAtualizar(e.target.value)}
-                    />
-
-                    <button type="button" onClick={handleAtualizar}>
-                        Atualizar carro
-                    </button>
-
-                    <p>{mensagem}</p>
-
-                </form>
-            </section>
-        </div>
+                    </form>
+                </section>
+            </div>
     );
 }
 
