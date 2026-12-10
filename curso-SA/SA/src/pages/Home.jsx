@@ -1,4 +1,4 @@
-import '../styles/home.css'
+import '../pages/styles/home.css'
 import '../App.css'
 import Link from '../components/navigatorLink';
 import Carros from '../components/gerarPainelCarros';
