@@ -1,10 +1,14 @@
 
 import { salvarCarrinho } from "../database/db";
 import useDataBase from "../hooks/useDataBase";
+import { useState } from "react";
 import "../App.css";
 
 function Carros() {
     const { data: carros, loading, error } = useDataBase("carros");
+    const [logado] = useState(
+        localStorage.getItem("usuarioLogado") !== null
+    );
 
     if (loading) return <div>Carregando...</div>;
 
@@ -20,9 +24,10 @@ function Carros() {
 
                     <p>Descrição: {carro.descricao}</p>
 
-                    <button onClick={() => salvarCarrinho(carro.id)}>
-                        Mandar pro carrinho
-                    </button>
+                    {logado && <button onClick={() => salvarCarrinho(carro.id)}>
+                        Mandar pro carrinho </button>
+                    }
+                    
                 </div>
             ))}
         </div>

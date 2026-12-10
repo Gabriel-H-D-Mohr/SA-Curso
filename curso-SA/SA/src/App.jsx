@@ -10,42 +10,35 @@ import Cadastro from "./pages/Cadastro";
 function App() {
 
     // Verifica se já existe um usuário logado
-    const [logado, setLogado] = useState(
-        localStorage.getItem("usuarioLogado") !== null
-    );
 
     return (
       <div className="App">
         <BrowserRouter>
           <Routes>
 
-              {/* Página inicial protegida */}
             <Route
               path="/"
-              element={logado ? <Home /> : <Navigate to="/login" />}
+              element={<Home />}
             />
 
-              {/* Login */}
             <Route
               path="/login"
-              element={<Login setLogado={setLogado} />}
+              element={<Login/>}
             />
 
-              {/* Cadastro */}
             <Route
               path="/Cadastro"
               element={<Cadastro />}
             />
             
-              {/* Outras páginas protegidas */}
             <Route
               path="/Carrinho"
-              element={logado ? <Carrinho /> : <Navigate to="/login" />}
+              element={<Carrinho />}
             />
 
               <Route
                 path="/Admin"
-                element={logado ? <Admin /> : <Navigate to="/login" />}
+                element={<Admin />}
               />
           </Routes>
         </BrowserRouter>
