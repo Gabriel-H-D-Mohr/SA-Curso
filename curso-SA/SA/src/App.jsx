@@ -11,7 +11,6 @@ function App() {
 
     // Verifica se já existe um usuário logado
     const [logado, setLogado] = useState(false);
-
     return (
       <div className="App">
         <BrowserRouter>
@@ -24,7 +23,17 @@ function App() {
 
             <Route
               path="/login"
-              element={<Login setLogado={setLogado} />}
+              element={<Login setLogado={setLogado}/> }
+            />
+
+            <Route
+              path="/Cadastro"
+              element={<Cadastro />}
+            />
+
+            <Route
+              path="/Cadastro"
+              element={<Cadastro />}
             />
             
             <Route
